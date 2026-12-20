@@ -38,8 +38,8 @@ public class GeneralUtils {
 
     // -----------------------------------------------------------------------------------------------------------------
     public static boolean isNotBreakable(Level level, BlockPos pos) {
-        return (level.getBlockState(pos).getDestroySpeed(level, pos) == -1
-                && !level.getBlockState(pos).is(TagKeys.UNBREAKABLE_BLOCKS));
+        return level.getBlockState(pos).getDestroySpeed(level, pos) == -1
+                || level.getBlockState(pos).is(TagKeys.UNBREAKABLE_BLOCKS);
     }
     // -----------------------------------------------------------------------------------------------------------------
 
